@@ -1,0 +1,14 @@
+create_charge:
+  fields:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 1.0
+          step: 0.01
+          mode: box
+    note:
+      required: false
+      example: "Charged by Home Assistant automation"
+      selector:
+        text:

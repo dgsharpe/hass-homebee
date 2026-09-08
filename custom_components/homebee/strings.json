@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HomeBee",
+        "description": "Enter your Beeminder username and personal auth token.",
+        "data": {
+          "username": "Username",
+          "auth_token": "Personal auth token"
+        }
+      }
+    },
+    "error": {
+      "auth": "Invalid username or auth token.",
+      "cannot_connect": "Unable to connect to Beeminder.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Beeminder account is already configured."
+    }
+  },
+  "services": {
+    "create_charge": {
+      "name": "Create charge",
+      "description": "Charge the configured Beeminder account a specified amount with an optional note.",
+      "fields": {
+        "amount": {
+          "name": "Amount",
+          "description": "Amount in USD to charge. Must be at least 1.00.",
+          "example": "1.00"
+        },
+        "note": {
+          "name": "Note",
+          "description": "Explanation of why the charge was made.",
+          "example": "Charged by Home Assistant automation"
+        }
+      }
+    }
+  }
+}

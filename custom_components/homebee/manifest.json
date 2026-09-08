@@ -1,0 +1,10 @@
+{
+  "domain": "homebee",
+  "name": "HomeBee",
+  "documentation": "https://github.com/dgsharpe/hass-homebee",
+  "issue_tracker": "https://github.com/dgsharpe/hass-homebee/issues",
+  "codeowners": ["@dgsharpe"],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "version": "0.0.1"
+}
