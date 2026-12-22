@@ -38,6 +38,13 @@ data:
 
 > Note: this creates a direct charge via Beeminder's [Charge API](https://www.beeminder.com/api#charge), which charges your payment method immediately. Beeminder's minimum charge amount is $1.00.
 
+If a charge fails, the error says which kind of failure it was:
+
+- **"Charge failed"** or **"Invalid Beeminder credentials"**: you were not charged.
+- **"The charge may have gone through"**: the request was sent but no clear answer came back (timeout, dropped connection, server error). Check Beeminder before trying again.
+
+HomeBee never retries a charge by itself. An automation that repeats the action after an error can charge you twice.
+
 ## Development
 
 Run the tests:

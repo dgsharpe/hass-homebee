@@ -13,7 +13,12 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 
-from .api import BeeminderApiError, BeeminderAuthError, BeeminderClient
+from .api import (
+    BeeminderApiError,
+    BeeminderAuthError,
+    BeeminderChargeUncertainError,
+    BeeminderClient,
+)
 from .const import (
     ATTR_AMOUNT,
     ATTR_NOTE,
@@ -101,8 +106,10 @@ async def async_register_services(hass: HomeAssistant) -> None:
             result = await client.async_create_charge(amount, note)
         except BeeminderAuthError as err:
             raise HomeAssistantError("Invalid Beeminder credentials") from err
-        except BeeminderApiError as err:
+        except BeeminderChargeUncertainError as err:
             raise HomeAssistantError(str(err)) from err
+        except BeeminderApiError as err:
+            raise HomeAssistantError(f"Charge failed: {err}") from err
 
         _LOGGER.info(
             "HomeBee charge created: id=%s amount=%.2f note=%s",
